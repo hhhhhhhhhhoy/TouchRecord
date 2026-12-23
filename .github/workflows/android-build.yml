@@ -42,6 +42,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'  # 关键修改：只安装 platform-tools，跳过已被移除的 tools
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
